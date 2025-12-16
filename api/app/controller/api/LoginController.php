@@ -192,7 +192,6 @@ class LoginController
             $user = $user_model->getUserInfoByUid($uid);
             $user['avatar'] = getAvatarUrl($user['avatar']);
             unset($user['app_key']);
-            unset($user['tenant_id']);
             unset($user['updated_at']);
             unset($user['deleted_at']);
             unset($user['canceled_at']);
@@ -272,7 +271,6 @@ class LoginController
 
             $user_data = [
                 'app_key' => $appkey,
-                'tenant_id' => $login_interface_config['tenant_id'],
                 'apple_userid' => $apple_user_id,
                 'nickname' => $full_name,
                 'reg_ip' => $ip,
@@ -293,7 +291,6 @@ class LoginController
         $token_params = [
             'uid' => $uid,
             'app_key' => $appkey,
-            'tenant_id' => $login_interface_config['tenant_id'],
             'ip' => $ip,
             'oaid' => $oaid,
             'device_id' => $device_id,
@@ -309,7 +306,6 @@ class LoginController
             $user = $user_model->getUserInfoByUid($uid);
             $user['avatar'] = getAvatarUrl($user['avatar']);
             unset($user['app_key']);
-            unset($user['tenant_id']);
             unset($user['updated_at']);
             unset($user['deleted_at']);
             unset($user['canceled_at']);
@@ -363,8 +359,7 @@ class LoginController
 
         $wechat_open_platform_config_model = new WechatOpenPlatformConfig();
         $wechat_open_platform_config = $wechat_open_platform_config_model->getWechatOpenPlatformConfig(
-            $login_interface_config['wechat_platform_config_id'], 
-            $login_interface_config['tenant_id']
+            $login_interface_config['wechat_platform_config_id']
         );
         
         if(empty($wechat_open_platform_config)){
@@ -374,7 +369,6 @@ class LoginController
         try {
             $wechat_appkey = $wechat_open_platform_config['wechat_appid'];
             $wechat_secret = $wechat_open_platform_config['wechat_appsecret'];
-            $tenantId = $wechat_open_platform_config['tenant_id'];
             $wechat_service = new WechatService($wechat_appkey, $wechat_secret);
             $access_token_info = $wechat_service->getAccessToken($code);
 
@@ -398,7 +392,6 @@ class LoginController
             $channel = $request->input('channel');
             $user_data = [
                 'app_key' => $appkey,
-                'tenant_id' => $tenantId,
                 'wechat_openid' => $open_id,
                 'wechat_unionid' => $union_id,
                 'nickname' => $nickname,
@@ -422,7 +415,6 @@ class LoginController
         $token_params = [
             'uid' => $uid,
             'app_key' => $appkey,
-            'tenant_id' => $tenantId,
             'ip' => $ip,
             'oaid' => $oaid,
             'device_id' => $device_id,
@@ -438,7 +430,6 @@ class LoginController
             $user = $user_model->getUserInfoByUid($uid);
             $user['avatar'] = getAvatarUrl($user['avatar']);
             unset($user['app_key']);
-            unset($user['tenant_id']);
             unset($user['updated_at']);
             unset($user['deleted_at']);
             unset($user['canceled_at']);
@@ -505,7 +496,6 @@ class LoginController
         try {
             $huawei_client_id = $login_interface_config['huawei_oauth_client_id'];
             $huawei_client_secret = $login_interface_config['huawei_oauth_client_secret'];
-            $tenantId = $login_interface_config['tenant_id'];
             $huawei_service = new HuaweiService($huawei_client_id, $huawei_client_secret);
             $access_token_info = $huawei_service->getAccessToken($code);
 
@@ -528,7 +518,6 @@ class LoginController
             
             $user_data = [
                 'app_key' => $appkey,
-                'tenant_id' => $tenantId,
                 'huawei_openid' => $open_id,
                 'huawei_unionid' => $union_id,
                 'nickname' => $nickname,
@@ -556,7 +545,6 @@ class LoginController
         $token_params = [
             'uid' => $uid,
             'app_key' => $appkey,
-            'tenant_id' => $tenantId,
             'ip' => $ip,
             'oaid' => $oaid,
             'device_id' => $device_id,
@@ -572,7 +560,6 @@ class LoginController
             $user = $user_model->getUserInfoByUid($uid);
             $user['avatar'] = getAvatarUrl($user['avatar']);
             unset($user['app_key']);
-            unset($user['tenant_id']);
             unset($user['updated_at']);
             unset($user['deleted_at']);
             unset($user['canceled_at']);
