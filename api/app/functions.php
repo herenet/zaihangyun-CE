@@ -86,6 +86,7 @@ function simpleEncode($data)
  */
 function simpleDecode($encoded)
 {
+    $encoded = strval($encoded);
     // 字母数字字符集（需与编码时使用的完全一致）
     $charset = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
     

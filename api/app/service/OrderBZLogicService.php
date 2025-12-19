@@ -60,7 +60,7 @@ class OrderBZLogicService
             return false;
         }
         
-        if(strtotime($user['vip_expired_at']) > time()){
+        if($user['vip_expired_at'] && strtotime($user['vip_expired_at']) > time()){
             $user_model->updateUserInfoByUid($this->order['uid'], [
                 'vip_expired_at' => date('Y-m-d H:i:s', strtotime($user['vip_expired_at']) + $vip_duration)
             ]);

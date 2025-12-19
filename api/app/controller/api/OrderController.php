@@ -453,7 +453,7 @@ class OrderController
             $mch_cert_serial = $wechat_payment_config['mch_cert_serial'];
             $mch_private_key = Storage::disk('local_mch')->path($wechat_payment_config['mch_private_key_path']);
             $platform_cert = Storage::disk('local_mch')->path($wechat_payment_config['mch_platform_cert_path']);
-            $notify_params = $order_interface_config['wechat_platform_config_id'];
+            $notify_params = $order_interface_config['wechat_payment_config_id'];
             $notify_params_encode = simpleEncode($notify_params);
             $notify_url = getenv("APP_URL")."/v1/order/callback/wechat/".$notify_params_encode;
 
