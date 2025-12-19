@@ -51,6 +51,7 @@ use WebmanTech\LaravelFilesystem\Facades\Storage;
 function simpleEncode($data)
 {
     // 将数据转换为二进制
+    $data = strval($data);
     $binary = '';
     for ($i = 0; $i < strlen($data); $i++) {
         // 将每个字符转换为8位二进制
